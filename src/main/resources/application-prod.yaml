@@ -1,0 +1,17 @@
+# EC2 에서 RDS 를 바라보고 실행할 때 쓰는 설정입니다. (SPRING_PROFILES_ACTIVE=prod)
+# 값은 전부 EC2 실행 환경(docker run -e ...)에서 환경변수로 받습니다.
+server:
+  address: 0.0.0.0
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT:3306}/${DB_NAME:umc_movie}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate # 운영 데이터는 앱 시작 시 자동 변경하지 않아요.
+
+jwt:
+  secret: ${JWT_SECRET}

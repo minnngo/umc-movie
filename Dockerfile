@@ -13,6 +13,8 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app.jar app.jar
 ENV PORT=3000
+# 이 이미지는 EC2 운영 배포용이라 prod 프로필(application-prod.yaml)로 실행합니다
+ENV SPRING_PROFILES_ACTIVE=prod
 EXPOSE 3000
 # exec 형식이라 java 가 PID 1 이 되어 SIGTERM 을 직접 받습니다 (graceful shutdown)
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=70", "-jar", "app.jar"]

@@ -1,0 +1,15 @@
+# 내 컴퓨터에서 개발할 때 쓰는 설정입니다. (SPRING_PROFILES_ACTIVE=local, 기본값)
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/umc_movie
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+jwt:
+  secret: ${JWT_SECRET} # 서명에 쓸 비밀키. 코드에 직접 쓰지 않습니다

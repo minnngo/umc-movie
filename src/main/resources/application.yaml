@@ -1,25 +1,21 @@
+# 모든 환경이 함께 쓰는 공통 설정입니다.
+# 환경마다 달라지는 DB 주소, 포트, 비밀 값은 application-local.yaml / application-prod.yaml 에 나눠 둡니다.
 spring:
   application:
     name: movie
-  datasource:
-    # 로컬은 기본값(localhost/umc_movie/root) 그대로, EC2 에서는 swap.sh 가 넘겨주는 환경변수로 덮어씁니다
-    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:umc_movie}
-    username: ${DB_USER:root}
-    password: ${DB_PASSWORD}
+  profiles:
+    # SPRING_PROFILES_ACTIVE 를 따로 주지 않으면 local 프로필로 실행됩니다 (운영은 Dockerfile 에서 prod 로 지정)
+    default: local
   jpa:
-    hibernate:
-      ddl-auto: validate
     open-in-view: false
   lifecycle:
     # SIGTERM 을 받으면 처리 중인 요청을 최대 20초까지 마치고 종료합니다
     timeout-per-shutdown-phase: 20s
 
 server:
-  port: ${PORT:8080}
   shutdown: graceful
 
 jwt:
-  secret: ${JWT_SECRET} # 서명에 쓸 비밀키. 코드에 직접 쓰지 않습니다
   access-expiration: ${JWT_ACCESS_EXPIRATION:3600} # 토큰 유효시간(초)
 
 management:
