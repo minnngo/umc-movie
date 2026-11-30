@@ -2,6 +2,7 @@ package com.umc.movie.config;
 
 import com.umc.movie.interceptor.AuthInterceptor;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
@@ -13,11 +14,16 @@ public class WebConfig implements WebMvcConfigurer {
 
     private final AuthInterceptor authInterceptor;
 
-    // 5주차에서 작성한 CORS 설정입니다.
+    // 허용할 프론트 주소 목록입니다. 운영에서는 FRONTEND_ORIGIN 환경변수로 받고, 여러 개면 쉼표로 구분합니다.
+    // 예) FRONTEND_ORIGIN=https://movie.example.com,http://localhost:5173
+    @Value("${cors.allowed-origins:http://localhost:5173}")
+    private String[] allowedOrigins;
+
+    // 5주차에서 작성한 CORS 설정입니다. 10주차에 허용 주소를 설정 값으로 뺐습니다.
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins("http://localhost:5173")
+                .allowedOrigins(allowedOrigins)
                 .allowedMethods("GET", "POST", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*");
     }

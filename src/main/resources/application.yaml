@@ -18,6 +18,10 @@ server:
 jwt:
   access-expiration: ${JWT_ACCESS_EXPIRATION:3600} # 토큰 유효시간(초)
 
+cors:
+  # 브라우저에서 우리 API를 부를 수 있는 프론트 주소. 경로 없이 스킴://호스트[:포트]만 적고, 여러 개면 쉼표로 구분합니다.
+  allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173}
+
 management:
   endpoints:
     web:
