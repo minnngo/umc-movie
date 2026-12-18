@@ -11,11 +11,12 @@ LAB=${LAB:-http://localhost:9376}
 DURATION=${DURATION:-40}
 GAP=${GAP:-70}            # CloudWatch 1분 해상도에서 단계가 섞이지 않도록 쉬는 시간
 TAG=${TAG:-}              # lab 여러 개를 동시에 돌릴 때 결과 파일 구분용 (예: TAG=b)
+OUT=${OUT:-deploy/results} # 결과 폴더 (3주차는 deploy/results/week3)
 ALB=$(aws elbv2 describe-load-balancers --region "$REGION" --names umc-alb \
         --query 'LoadBalancers[0].DNSName' --output text)
 BASE="http://$ALB"
 PW='Limit1234!'
-mkdir -p deploy/results
+mkdir -p "$OUT"
 
 json() { python3 -c "import json,sys; d=json.load(sys.stdin); print($1)"; }
 
@@ -62,8 +63,8 @@ PY
   until [ "$(curl -s "$LAB/api/runs/$RUN" | json 'd["status"]')" = finished ]; do sleep 2; done
   END=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 
-  curl -s "$LAB/api/runs/$RUN" > "deploy/results/limit-$RPS$TAG.json"
-  python3 - "deploy/results/limit-$RPS$TAG.json" "$RPS" "$DURATION" "$START" "$END" <<'PY'
+  curl -s "$LAB/api/runs/$RUN" > "$OUT/limit-$RPS$TAG.json"
+  python3 - "$OUT/limit-$RPS$TAG.json" "$RPS" "$DURATION" "$START" "$END" <<'PY'
 import json, sys
 d = json.load(open(sys.argv[1])); rps, dur = int(sys.argv[2]), int(sys.argv[3])
 t, p = d["totals"], d["percentiles"]

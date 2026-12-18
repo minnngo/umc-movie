@@ -1,0 +1,15 @@
+12:26:36  desired/inService=2/2  healthy=2  alarmHigh=OK,INSUFFICIENT_DATA  lab: running sent=371 fail=0
+12:26:54  desired/inService=2/2  healthy=2  alarmHigh=OK,INSUFFICIENT_DATA  lab: running sent=3022 fail=0
+12:27:12  desired/inService=2/2  healthy=2  alarmHigh=OK,OK  lab: running sent=5673 fail=0
+12:27:30  desired/inService=2/2  healthy=2  alarmHigh=OK,OK  lab: running sent=8337 fail=0
+12:27:46  ── mem 부하 시작 (i-095666ccc64a837a3 i-0ba840d0de5a81fb8)
+12:27:49  desired/inService=2/2  healthy=2  alarmHigh=OK,OK  lab: running sent=11251 fail=0
+12:28:07  desired/inService=2/2  healthy=2  alarmHigh=OK,OK  lab: running sent=13900 fail=0
+12:28:24  desired/inService=2/2  healthy=2  alarmHigh=OK,OK  lab: running sent=16557 fail=0
+12:28:42  desired/inService=2/2  healthy=2  alarmHigh=OK,OK  lab: running sent=19206 fail=0
+12:29:00  desired/inService=2/2  healthy=2  alarmHigh=OK,OK  lab: running sent=21842 fail=0
+12:29:17  desired/inService=2/2  healthy=2  alarmHigh=OK,OK  lab: running sent=24511 fail=0
+12:29:35  desired/inService=2/2  healthy=2  alarmHigh=OK,OK  lab: running sent=27160 fail=0
+12:29:53  desired/inService=2/2  healthy=2  alarmHigh=OK,OK  lab: running sent=29813 fail=0
+12:30:10  desired/inService=2/2  healthy=2  alarmHigh=OK,OK  lab: running sent=32463 fail=0
+12:30:28  desired/inService=2/2  healthy=2  alarmHigh=OK,OK  lab: running sent=35106 fail=0
