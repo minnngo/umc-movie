@@ -48,7 +48,7 @@ if [ "$yn" = y ] || [ "$yn" = Y ]; then
   aws iam remove-role-from-instance-profile --instance-profile-name "$ROLE" --role-name "$ROLE" 2>/dev/null || true
   aws iam delete-instance-profile --instance-profile-name "$ROLE" 2>/dev/null || true
   aws iam delete-role-policy --role-name "$ROLE" --policy-name umc-ssm-params 2>/dev/null || true
-  for p in AmazonEC2ContainerRegistryReadOnly AmazonSSMManagedInstanceCore; do
+  for p in AmazonEC2ContainerRegistryReadOnly AmazonSSMManagedInstanceCore CloudWatchAgentServerPolicy; do
     aws iam detach-role-policy --role-name "$ROLE" --policy-arn "arn:aws:iam::aws:policy/$p" 2>/dev/null || true
   done
   aws iam delete-role --role-name "$ROLE" 2>/dev/null || true

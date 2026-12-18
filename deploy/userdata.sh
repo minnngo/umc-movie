@@ -79,3 +79,25 @@ docker run -d --name alloy --restart unless-stopped \
   -e GC_PROM_URL -e GC_PROM_USER -e MYSQL_DSN \
   -e GCLOUD_RW_API_KEY -e APP_METRICS_PATH -e APP_METRICS_ADDR \
   grafana/alloy:v1.20.1 run --storage.path=/var/lib/alloy /etc/alloy/config.alloy
+
+# >>> cwagent  (deploy/04-autoscaling.sh 가 이 블록을 잘라 이미 떠 있는 인스턴스에도 SSM 으로 실행합니다)
+# 4. CloudWatch Agent — 3주차 3.3.2
+#    EC2 기본 지표에는 메모리가 없다(하이퍼바이저에서 안 보이는 값). OS 안에서 재서 보내야
+#    ASG 가 메모리 기준으로 스케일할 수 있다. ASG 이름으로 묶은(aggregation) 지표를 정책이 읽는다.
+dnf install -y amazon-cloudwatch-agent
+cat > /opt/aws/amazon-cloudwatch-agent/etc/cw.json <<'JSON'
+{
+  "agent": { "metrics_collection_interval": 60 },
+  "metrics": {
+    "namespace": "CWAgent",
+    "append_dimensions": { "AutoScalingGroupName": "${aws:AutoScalingGroupName}" },
+    "aggregation_dimensions": [["AutoScalingGroupName"]],
+    "metrics_collected": {
+      "mem": { "measurement": ["mem_used_percent"], "metrics_collection_interval": 60 }
+    }
+  }
+}
+JSON
+/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
+  -a fetch-config -m ec2 -s -c file:/opt/aws/amazon-cloudwatch-agent/etc/cw.json
+# <<< cwagent

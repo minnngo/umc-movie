@@ -1,0 +1,63 @@
+12:09:05  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=362 fail=0
+12:09:23  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=3015 fail=0
+12:09:41  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=5669 fail=0
+12:09:59  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=8340 fail=0
+12:10:15  ── cpu 부하 시작 (i-0ba840d0de5a81fb8 i-0cc29265273363f9d)
+12:10:18  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=11271 fail=0
+12:10:36  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=13934 fail=0
+12:10:54  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=16610 fail=0
+12:11:11  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=19265 fail=0
+12:11:29  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=21909 fail=0
+12:11:47  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=24560 fail=0
+12:12:04  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=27214 fail=0
+12:12:22  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=29873 fail=0
+12:12:40  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=32553 fail=0
+12:12:58  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=35222 fail=0
+12:13:15  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=37871 fail=0
+12:13:33  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=40522 fail=0
+12:13:52  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=43302 fail=0
+12:14:09  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=45965 fail=0
+12:14:27  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=48615 fail=0
+12:14:45  desired/inService=2/2  healthy=2  alarmHigh=OK  lab: running sent=51267 fail=0
+12:15:03  desired/inService=3/2  healthy=2  alarmHigh=ALARM  lab: running sent=53932 fail=0
+12:15:20  desired/inService=3/3  healthy=2  alarmHigh=ALARM  lab: running sent=56587 fail=0
+12:15:38  desired/inService=3/3  healthy=2  alarmHigh=ALARM  lab: running sent=59240 fail=0
+12:15:56  desired/inService=3/3  healthy=2  alarmHigh=ALARM  lab: running sent=61903 fail=0
+12:16:13  desired/inService=3/3  healthy=2  alarmHigh=ALARM  lab: running sent=64554 fail=0
+12:16:31  desired/inService=3/3  healthy=2  alarmHigh=ALARM  lab: running sent=67208 fail=0
+12:16:49  desired/inService=3/3  healthy=2  alarmHigh=ALARM  lab: running sent=69856 fail=0
+12:17:07  desired/inService=3/3  healthy=2  alarmHigh=ALARM  lab: running sent=72524 fail=0
+12:17:24  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=75175 fail=0
+12:17:42  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=77824 fail=0
+12:18:00  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=80457 fail=0
+12:18:17  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=83118 fail=0
+12:18:35  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=85775 fail=0
+12:18:53  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=88429 fail=0
+12:19:11  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=91072 fail=0
+12:19:28  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=93710 fail=0
+12:19:46  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=96357 fail=0
+12:20:04  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=99004 fail=0
+12:20:21  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=101652 fail=0
+12:20:39  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=104304 fail=0
+12:20:57  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=106947 fail=0
+12:21:14  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=109601 fail=0
+12:21:32  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=112255 fail=0
+12:21:50  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=114907 fail=0
+12:22:08  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=117565 fail=0
+12:22:25  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=120214 fail=0
+12:22:43  desired/inService=3/3  healthy=3  alarmHigh=ALARM  lab: running sent=122861 fail=0
+12:23:01  desired/inService=3/3  healthy=3  alarmHigh=OK  lab: running sent=125507 fail=0
+12:23:19  desired/inService=3/3  healthy=3  alarmHigh=OK  lab: running sent=128156 fail=0
+12:23:36  desired/inService=3/3  healthy=3  alarmHigh=OK  lab: running sent=130808 fail=0
+12:23:55  desired/inService=3/3  healthy=3  alarmHigh=OK  lab: running sent=133545 fail=0
+12:24:13  desired/inService=3/3  healthy=3  alarmHigh=OK  lab: finished sent=134763 fail=0
+---------------------------------------------------------------------------------------------------------
+|                                       DescribeScalingActivities                                       |
++-----------------------------------+-------------+-----------------------------------------------------+
+|  2026-12-18T03:14:58.569000+00:00 |  Successful |  Launching a new EC2 instance: i-095666ccc64a837a3  |
+|  2026-12-18T03:06:21.593000+00:00 |  Successful |  Launching a new EC2 instance: i-0ba840d0de5a81fb8  |
+|  2026-12-18T03:06:20.113000+00:00 |  Successful |  Terminating EC2 instance: i-088545c5448169f71      |
+|  2026-12-18T02:38:46.483000+00:00 |  Successful |  Launching a new EC2 instance: i-088545c5448169f71  |
+|  2026-12-18T02:38:46.342000+00:00 |  Successful |  Launching a new EC2 instance: i-0cc29265273363f9d  |
++-----------------------------------+-------------+-----------------------------------------------------+
+총 요청 134763  성공 134763  실패 0 {"network":0,"timeout":0,"server":0,"client":0}  p95 225ms  p99 252ms  다운타임 0ms

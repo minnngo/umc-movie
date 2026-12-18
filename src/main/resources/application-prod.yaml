@@ -9,9 +9,24 @@ spring:
     url: jdbc:mysql://${DB_HOST}:${DB_PORT:3306}/${DB_NAME:umc_movie}
     username: ${DB_USER}
     password: ${DB_PASSWORD}
+    # 3주차 3.1 — 커넥션 풀. 설정이 없으면 HikariCP 기본값(풀 10, 풀 대기 30초)이 적용됩니다.
+    hikari:
+      # 기본 10 → 18. 20 이 아닌 이유: ASG 최대 3대 × 풀 = 54, 여기에 exporter 3개를 더해도
+      # RDS max_connections(60, 2주차 실측) 안에 들어와야 한다. 20 이면 3대일 때 60 을 넘는다.
+      maximum-pool-size: ${DB_POOL_SIZE:18}
+      # 풀에서 커넥션을 기다리는 최대 시간. 기본 30초 → 3초.
+      # 포화 때 요청이 30초씩 쌓이면 Tomcat 스레드·메모리가 불어나 OOM 으로 죽었다(2주차 3.2).
+      # 빨리 실패시켜 서버를 살린다.
+      connection-timeout: 3000
+      data-source-properties:
+        connectTimeout: 5000   # RDS 와 TCP 연결을 맺는 시간 상한 (mysql2 의 connectTimeout 과 같은 뜻)
   jpa:
     hibernate:
       ddl-auto: validate # 운영 데이터는 앱 시작 시 자동 변경하지 않아요.
+    properties:
+      hibernate:
+        # 5초가 넘는 쿼리를 컨테이너 로그(org.hibernate.SQL_SLOW)에 남긴다 (TypeORM 의 maxQueryExecutionTime)
+        log_slow_query: 5000
 
 jwt:
   secret: ${JWT_SECRET}
